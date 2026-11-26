@@ -222,7 +222,7 @@ Desde `Proyecto Grado`, en PowerShell. Se necesita haber corrido antes el ETL de
 
 ## 9. Siguiente fase
 
-**Fase 3: dashboard en Power BI.**
+**Fase 3: dashboard.** (Se planeó en Power BI; finalmente se hizo en Streamlit, ver FASE-3.)
 - Definir los requisitos y diseñar las pantallas.
 - Mostrar las series históricas e indicadores de calidad (fase 1), el pronóstico frente a la realidad y el estado de alerta (`reports/predicciones_test.parquet`), y la comparación de modelos.
 - Hacer pruebas de usabilidad.

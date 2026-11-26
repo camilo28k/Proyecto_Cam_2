@@ -3,7 +3,7 @@
 **Proyecto:** Desarrollo de un sistema de calidad de datos y modelos predictivos para alertas tempranas de inundaciones en la cuenca del río Las Ceibas
 **Autor:** Harold Camilo Barrera Giraldo – Ingeniería de Sistemas, CORHUILA
 **Director:** Ing. Álvaro Hernán Alarcón López
-**Repositorio:** https://github.com/camilo28k/Proyecto_CAM_1
+**Repositorio:** https://github.com/camilo28k/Proyecto_Cam_2
 
 Este manual explica, paso a paso y en orden, cómo poner a funcionar el proyecto en un computador con Windows y qué revisar primero. No se necesita experiencia previa con el proyecto.
 
@@ -41,10 +41,10 @@ Todos los comandos se escriben en **PowerShell**: menú Inicio → escribir "Pow
 cd $HOME\Desktop
 ```
 ```powershell
-git clone https://github.com/camilo28k/Proyecto_CAM_1.git
+git clone https://github.com/camilo28k/Proyecto_Cam_2.git
 ```
 ```powershell
-cd Proyecto_CAM_1
+cd Proyecto_Cam_2
 ```
 
 > **Sin Git:** en la página del repositorio, pulsar **Code → Download ZIP**, descomprimirlo en el Escritorio y entrar a la carpeta con `cd`.
@@ -73,7 +73,7 @@ Al final debe aparecer algo así:
 [2/6] diagnostico ... ok
 [3/6] limpieza ... ok
 [4/6] operativo ... ok
-[5/6] powerbi ... ok
+[5/6] dashboard ... ok
 [6/6] pronostico ... ok
 Flujo completo en 3.4 min.
 ```
@@ -131,7 +131,7 @@ Debe terminar con **`32 passed`**.
 ### Estructura de carpetas
 
 ```
-Proyecto_CAM_1/
+Proyecto_Cam_2/
 ├── MANUAL.md            ← este archivo
 ├── README.md            resumen corto
 ├── ARQUITECTURA.md      documentación técnica
@@ -161,7 +161,7 @@ Proyecto_CAM_1/
 | El dashboard dice "Falta dashboard/datos/…" | No se hizo el paso 3. Ejecutar `.venv\Scripts\python src\pipeline.py --rapido` |
 | El mapa de la página "Calidad" sale en blanco | El mapa base necesita internet; el resto funciona sin conexión |
 | El puerto 8501 está ocupado | `.venv\Scripts\streamlit run app\app.py --server.port 8502` |
-| El paso 2 falla al instalar `torch` con un mensaje sobre *Long Path* | La carpeta tiene una ruta muy larga. Clonar el proyecto en una ruta corta, por ejemplo `C:\Proyecto_CAM_1` o el Escritorio, y repetir el paso 2 |
+| El paso 2 falla al instalar `torch` con un mensaje sobre *Long Path* | La carpeta tiene una ruta muy larga. Clonar el proyecto en una ruta corta, por ejemplo `C:\Proyecto_Cam_2` o el Escritorio, y repetir el paso 2 |
 | El paso 2 falla al instalar `torch` por otro motivo | Verificar la conexión a internet. `torch` se descarga del repositorio oficial de PyTorch, como indica `requirements.txt` |
 
 ---

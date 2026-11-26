@@ -36,7 +36,7 @@ Proyecto Grado/
 ├── src/models/           código de los modelos (fase 2)
 ├── notebooks/            exploración
 ├── reports/              tablas y figuras de resultados
-├── dashboard/            Power BI (fase 3)
+├── dashboard/            datos del dashboard (fase 3; finalmente se hizo en Streamlit, en app/)
 ├── paper/                artículo (fase 5)
 └── bitacora/           estos informes
 ```

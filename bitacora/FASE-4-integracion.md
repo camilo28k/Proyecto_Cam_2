@@ -58,7 +58,7 @@ Un solo comando ejecuta las 10 etapas en orden. **Después de cada etapa valida 
 | 6 | estadística | existen las pruebas |
 | 7 | alerta (experimento) | existe el resultado |
 | 8 | operativo | existen los 3 modelos operativos |
-| 9 | Power BI | 12 tablas o más y más de 50 crecientes exportadas |
+| 9 | dashboard | 12 tablas o más y más de 50 crecientes exportadas |
 | 10 | pronóstico | existe el JSON |
 
 **Opciones:**
@@ -100,7 +100,7 @@ Se borraron `data/`, `models/` y `dashboard/datos/`, y se ejecutó `python src/p
 [6/10] estadistica ... ok (4 s)
 [7/10] alerta ... ok (49 s)
 [8/10] operativo ... ok (113 s)
-[9/10] powerbi ... ok (8 s)
+[9/10] dashboard ... ok (8 s)
 [10/10] pronostico ... ok (5 s)
 Flujo completo en 14.9 min.
 ```
@@ -128,7 +128,7 @@ Desde `Proyecto Grado`, en PowerShell:
 ## 6. Limitaciones
 
 - **Procesamiento por lotes, no en tiempo real:** el sistema trabaja con los archivos que entrega la CAM. Conectarlo a la transmisión satelital de la CAM requiere un acuerdo de acceso a esos datos (trabajo futuro).
-- **Actualización del dashboard:** se hace a mano con "Actualizar" en Power BI Desktop. La actualización automática requiere Power BI Service y una puerta de enlace.
+- **Actualización del dashboard:** con datos nuevos hay que ejecutar `src/pipeline.py --rapido` y reiniciar el dashboard de Streamlit. No se actualiza solo.
 - **La última hora disponible es el 28/11/2025 a las 22:00**, y no el 31/12/2025. Después de esa fecha faltan datos de alguna variable de entrada (Los Micos o la lluvia), así que no hay filas completas para pronosticar.
 
 ## 7. Siguiente fase

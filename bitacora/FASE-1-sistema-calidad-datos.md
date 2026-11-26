@@ -128,7 +128,7 @@ La completitud baja un poco porque ahora se eliminan datos **malos** que antes c
 
 ### 4.3 Dataset final
 
-`data/processed/dataset_modelo.parquet` (y una copia `.csv` para Power BI): serie horaria del 01/01/2017 al 31/12/2025, con 78,888 filas.
+`data/processed/dataset_modelo.parquet` (y una copia `.csv`): serie horaria del 01/01/2017 al 31/12/2025, con 78,888 filas.
 
 | Columna | Descripción |
 |---|---|

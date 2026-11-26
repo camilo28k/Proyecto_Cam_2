@@ -9,7 +9,7 @@
      -> 6 estadistica    src/models/pruebas_estadisticas.py
      -> 7 alerta         src/models/alerta_clasificador.py
      -> 8 operativo      src/pronosticar.py entrenar
-     -> 9 powerbi        src/dashboard/exportar_powerbi.py
+     -> 9 dashboard      src/dashboard/exportar_powerbi.py   (tablas del dashboard)
      -> 10 pronostico    src/pronosticar.py pronosticar
 
 Después de cada etapa se validan sus salidas (existen y tienen contenido sensato).
@@ -20,7 +20,7 @@ Uso:
   python src/pipeline.py                     # todo
   python src/pipeline.py --rapido            # sin reentrenar ni experimentos (usa modelos existentes)
   python src/pipeline.py --desde limpieza    # desde una etapa
-  python src/pipeline.py --solo powerbi      # una sola etapa
+  python src/pipeline.py --solo dashboard    # una sola etapa
 """
 from pathlib import Path
 import argparse
@@ -83,7 +83,7 @@ def v_operativo():
     _existe(*[RAIZ / f"models/operativo_rf_{h}h.joblib" for h in (1, 3, 6)])
 
 
-def v_powerbi():
+def v_dashboard():
     archivos = list((RAIZ / "dashboard/datos").glob("*.csv"))
     assert len(archivos) >= 12, f"se esperaban 12 tablas, hay {len(archivos)}"
     e = pd.read_csv(RAIZ / "dashboard/datos/eventos_crecientes.csv")
@@ -104,7 +104,7 @@ ETAPAS = [
     ("estadistica", ["src/models/pruebas_estadisticas.py"], v_estadistica, True),
     ("alerta", ["src/models/alerta_clasificador.py"], v_alerta, True),
     ("operativo", ["src/pronosticar.py", "entrenar"], v_operativo, False),
-    ("powerbi", ["src/dashboard/exportar_powerbi.py"], v_powerbi, False),
+    ("dashboard", ["src/dashboard/exportar_powerbi.py"], v_dashboard, False),
     ("pronostico", ["src/pronosticar.py", "pronosticar"], v_pronostico, False),
 ]
 
